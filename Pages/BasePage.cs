@@ -48,5 +48,8 @@ public abstract class BasePage
 
     protected string GetText(By locator) => WaitVisible(locator).Text;
 
-    // TODO (Nhóm mở rộng): bổ sung WaitInvisible, WaitUrlContains, SelectByValue... nếu cần.
+    protected bool WaitUrlContains(string value)
+    {
+        return Wait.Until(d => d.Url.Contains(value, StringComparison.OrdinalIgnoreCase));
+    }
 }
