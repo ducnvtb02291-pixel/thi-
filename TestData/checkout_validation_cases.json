@@ -1,0 +1,18 @@
+[
+  {
+    "CaseName": "Empty_All_Fields",
+    "FirstName": "",
+    "LastName": "",
+    "PostalCode": "",
+    "ExpectedValid": false,
+    "ExpectedError": "First Name is required"
+  },
+  {
+    "CaseName": "Missing_PostalCode",
+    "FirstName": "An",
+    "LastName": "Le",
+    "PostalCode": "",
+    "ExpectedValid": false,
+    "ExpectedError": "Postal Code is required"
+  }
+]
