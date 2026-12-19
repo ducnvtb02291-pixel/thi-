@@ -1,20 +1,26 @@
 using NUnit.Framework;
-using OpenQA.Selenium;
+using SauceDemo.Exam.De06.Pages;
 
 namespace SauceDemo.Exam.De06.Tests;
 
-// [AI GENERATED DRAFT - CẦN THẨM ĐỊNH & BẮT LỖI AI (Y7)]
-public class AI_Generated_CheckoutValidationDraft
+// [AI GENERATED DRAFT - ĐÃ THẨM ĐỊNH & SỬA CHUẨN POM (CÂU 5)]
+[TestFixture]
+[Parallelizable(ParallelScope.Fixtures)]
+public class AI_Generated_CheckoutValidationDraft : BaseTest
 {
-    public void ValidateForm_AIDraft(IWebDriver driver)
+    [Test]
+    public void ValidateEmptyForm_ShouldRequireFirstNameFirst()
     {
-        // AI lỗi 1: Bịa locator #zip-code (thực tế: #postal-code / [data-test='postalCode'])
-        driver.FindElement(By.Id("zip-code")).SendKeys("");
-        driver.FindElement(By.Id("continue")).Click();
-        Thread.Sleep(1000); // AI lỗi 2: Thread.Sleep
+        var loginPage = new LoginPage(Driver, Settings.TimeoutSeconds);
+        loginPage.Open(Settings.BaseUrl);
+        loginPage.Login("standard_user", "secret_sauce");
 
-        var err = driver.FindElement(By.CssSelector("[data-test='error']")).Text;
-        // AI lỗi 3: Assert sai thứ tự ưu tiên lỗi (khi tất cả rỗng, lỗi đầu tiên là First Name is required)
-        Assert.That(err, Does.Contain("Postal Code is required"));
+        var checkoutPage = new CheckoutStepOnePage(Driver, Settings.TimeoutSeconds);
+        checkoutPage.Open(Settings.BaseUrl);
+        checkoutPage.FillForm("", "", "");
+        checkoutPage.ClickContinue();
+
+        var err = checkoutPage.GetErrorMessage();
+        Assert.That(err, Does.Contain("First Name is required"));
     }
 }
