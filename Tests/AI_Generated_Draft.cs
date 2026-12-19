@@ -15,8 +15,12 @@ public class AI_Generated_CheckoutValidationDraft : BaseTest
         loginPage.Open(Settings.BaseUrl);
         loginPage.Login("standard_user", "secret_sauce");
 
+        var inventoryPage = new InventoryPage(Driver, Settings.TimeoutSeconds);
+        Assert.That(inventoryPage.IsLoaded(), Is.True, "Trang Inventory phải tải xong trước khi mở Checkout Step 1.");
+
         var checkoutPage = new CheckoutStepOnePage(Driver, Settings.TimeoutSeconds);
         checkoutPage.Open(Settings.BaseUrl);
+        Assert.That(checkoutPage.IsLoaded(), Is.True, "Trang Checkout Step 1 phải tải xong.");
         checkoutPage.FillForm("", "", "");
         checkoutPage.ClickContinue();
 

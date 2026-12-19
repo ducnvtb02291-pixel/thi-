@@ -16,10 +16,12 @@ public class CheckoutValidationDataDrivenTests : BaseTest
         login.Login("standard_user", "secret_sauce");
 
         var inventory = new InventoryPage(Driver, Settings.TimeoutSeconds);
+        Assert.That(inventory.IsLoaded(), Is.True, "Trang Inventory phải được tải sau khi đăng nhập.");
         inventory.AddBackpackToCart();
         inventory.OpenCart();
 
         var cart = new CartPage(Driver, Settings.TimeoutSeconds);
+        Assert.That(cart.IsLoaded(), Is.True, "Trang Cart phải được tải trước khi bấm Checkout.");
         cart.Checkout();
 
         var checkout = new CheckoutPage(Driver, Settings.TimeoutSeconds);

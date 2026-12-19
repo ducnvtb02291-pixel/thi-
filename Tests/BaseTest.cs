@@ -17,6 +17,7 @@ namespace SauceDemo.Exam.De06.Tests;
 /// </summary>
 public abstract class BaseTest
 {
+    private static readonly object DriverInitLock = new();
     private Stopwatch _testStopwatch = null!;
 
     protected IWebDriver Driver = null!;
@@ -46,8 +47,20 @@ public abstract class BaseTest
         options.AddArgument($"--window-size={Settings.WindowSize}");
         options.AddArgument("--no-sandbox");
         options.AddArgument("--disable-dev-shm-usage");
+        options.AddArgument("--incognito");
+        options.AddArgument("--disable-gpu");
+        options.AddArgument("--disable-extensions");
+        options.AddArgument("--disable-notifications");
+        options.AddArgument("--disable-popup-blocking");
+        options.AddUserProfilePreference("credentials_enable_service", false);
+        options.AddUserProfilePreference("profile.password_manager_enabled", false);
+        options.AddUserProfilePreference("profile.password_manager_leak_detection", false);
 
-        Driver = new ChromeDriver(options);
+        // Tránh race condition của Selenium Manager khi nhiều worker cùng khởi tạo ChromeDriver lần đầu trên CI
+        lock (DriverInitLock)
+        {
+            Driver = new ChromeDriver(options);
+        }
         LogStep("ChromeDriver initialized successfully.");
     }
 
