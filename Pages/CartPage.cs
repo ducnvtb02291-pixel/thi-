@@ -29,4 +29,6 @@ public class CartPage : BasePage
     }
 
     public void ClickCheckout() => Click(_checkoutButton);
+
+    public void Checkout() => ClickCheckout();
 }

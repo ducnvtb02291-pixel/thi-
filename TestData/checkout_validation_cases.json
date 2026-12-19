@@ -8,11 +8,51 @@
     "ExpectedError": "First Name is required"
   },
   {
+    "CaseName": "Empty_FirstName",
+    "FirstName": "",
+    "LastName": "Le",
+    "PostalCode": "700000",
+    "ExpectedValid": false,
+    "ExpectedError": "First Name is required"
+  },
+  {
+    "CaseName": "Empty_LastName",
+    "FirstName": "An",
+    "LastName": "",
+    "PostalCode": "700000",
+    "ExpectedValid": false,
+    "ExpectedError": "Last Name is required"
+  },
+  {
     "CaseName": "Missing_PostalCode",
     "FirstName": "An",
     "LastName": "Le",
     "PostalCode": "",
     "ExpectedValid": false,
     "ExpectedError": "Postal Code is required"
+  },
+  {
+    "CaseName": "Valid_Standard",
+    "FirstName": "An",
+    "LastName": "Le",
+    "PostalCode": "700000",
+    "ExpectedValid": true,
+    "ExpectedError": ""
+  },
+  {
+    "CaseName": "Boundary_OneCharacter",
+    "FirstName": "A",
+    "LastName": "L",
+    "PostalCode": "1",
+    "ExpectedValid": true,
+    "ExpectedError": ""
+  },
+  {
+    "CaseName": "Boundary_LongAndSpecialCharacters",
+    "FirstName": "NguyenVanAn0123456789_@#$%",
+    "LastName": "Le-Thi_Binh.!",
+    "PostalCode": "700000-1234567890",
+    "ExpectedValid": true,
+    "ExpectedError": ""
   }
 ]

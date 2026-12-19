@@ -33,4 +33,6 @@ public class InventoryPage : BasePage
     }
 
     public void GoToCart() => Click(_shoppingCartLink);
+
+    public void OpenCart() => GoToCart();
 }

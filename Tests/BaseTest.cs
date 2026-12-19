@@ -24,6 +24,12 @@ public abstract class BaseTest
         Settings = TestSettings.Load();
         var options = new ChromeOptions();
 
+        if (!Settings.Browser.Equals("Chrome", StringComparison.OrdinalIgnoreCase))
+        {
+            throw new NUnit.Framework.AssertionException(
+                $"Unsupported Browser '{Settings.Browser}'. This suite currently supports Chrome.");
+        }
+
         if (Settings.Headless)
         {
             options.AddArgument("--headless=new");
